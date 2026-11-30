@@ -40,7 +40,7 @@ public class HellobootApplication {
 
 
 						}
-					}).addMapping("/hello"); // 서블릿과 매핑할 경로
+					}).addMapping("/*"); // 서블릿과 매핑할 경로
         });
 		webServer.start();
 	}
