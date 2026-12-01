@@ -35,14 +35,9 @@ public class HellobootApplication {
 
 								helloSpringRes(resp, ret);
 							}
-							else if(req.getRequestURI().equals("/user")){
-
-							}
 							else {
 								resp.setStatus(HttpStatus.NOT_FOUND.value());
 							}
-
-
 						}
 					}).addMapping("/*"); // 서블릿과 매핑할 경로
         });
@@ -51,8 +46,7 @@ public class HellobootApplication {
 
 	// 응답 메서드
 	private static void helloSpringRes(HttpServletResponse resp, String ret) throws IOException {
-		resp.setStatus(HttpStatus.OK.value());
-		resp.setHeader(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_PLAIN_VALUE);
+		resp.setContentType(MediaType.TEXT_PLAIN_VALUE);
 		resp.getWriter().println(ret);
 	}
 }
