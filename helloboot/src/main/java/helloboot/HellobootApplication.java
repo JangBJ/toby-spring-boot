@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServer;
+import org.springframework.context.support.GenericApplicationContext;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -16,11 +17,17 @@ import java.io.IOException;
 public class HellobootApplication {
 
 	public static void main(String[] args) {
+
+		// 1. ApplicationContext로 컨테이너 만들어주기
+		GenericApplicationContext applicationContext = new GenericApplicationContext();
+		// 2. bean class 등록해주기
+		applicationContext.registerBean(HelloController.class);
+		// 3. 컨테이너 초기화
+		applicationContext.refresh();
+
 		TomcatServletWebServerFactory serverFactory = new TomcatServletWebServerFactory();
 		WebServer webServer = serverFactory.getWebServer(
 				servletContext -> {
-					// 1. REST API 처리 대신 직접 생성
-					HelloController helloController = new HelloController();
 
 					servletContext.addServlet("hello", new HttpServlet() {
 						@Override
@@ -30,7 +37,8 @@ public class HellobootApplication {
 									&& req.getMethod().equals(HttpMethod.GET.name())){
 								String name = req.getParameter("name");
 
-								// 2. 메서드 호출
+								HelloController helloController = applicationContext
+										.getBean(HelloController.class);
 								String ret = helloController.hello(name);
 
 								helloSpringRes(resp, ret);
