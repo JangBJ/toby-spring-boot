@@ -18,11 +18,10 @@ public class HellobootApplication {
 
 	public static void main(String[] args) {
 
-		// 1. ApplicationContext로 컨테이너 만들어주기
 		GenericApplicationContext applicationContext = new GenericApplicationContext();
-		// 2. bean class 등록해주기
 		applicationContext.registerBean(HelloController.class);
-		// 3. 컨테이너 초기화
+		// HelloService가 아니라 실제 사용할 구현체를 Bean으로 등록시켜줘야함
+		applicationContext.registerBean(SimpleHelloService.class);
 		applicationContext.refresh();
 
 		TomcatServletWebServerFactory serverFactory = new TomcatServletWebServerFactory();
