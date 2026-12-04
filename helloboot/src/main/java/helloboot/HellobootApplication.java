@@ -32,8 +32,7 @@ public class HellobootApplication {
 					// 1. 기존에 구현으로 만든 서블릿을 DispatcherServlet으로 변경
 					servletContext.addServlet("dispatcherServlet",
 							new DispatcherServlet(applicationContext)
-
-					).addMapping("/*"); // 서블릿과 매핑할 경로
+					).addMapping("/*");
         });
 		webServer.start();
 	}

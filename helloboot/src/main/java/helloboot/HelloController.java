@@ -1,8 +1,13 @@
 package helloboot;
 
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
 import java.util.Objects;
 
+@RequestMapping
 public class HelloController {
 
     // 재할당 못하게 final을 사용
@@ -14,6 +19,8 @@ public class HelloController {
         this.helloService = helloService;
     }
 
+    @GetMapping("/hello")
+    @ResponseBody
     public String hello(String name){
 
         return helloService.sayHello(Objects.requireNonNull(name));
