@@ -4,6 +4,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.BeansException;
 import org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServer;
 import org.springframework.context.support.GenericApplicationContext;
@@ -19,28 +20,28 @@ import java.io.IOException;
 public class HellobootApplication {
 
 	public static void main(String[] args) {
+		// 1. 간단하게 익명 클래스로 확장하고 싶은 기능을 넣기
+		GenericWebApplicationContext applicationContext = new GenericWebApplicationContext() {
+			// hook 기능을 사용해 refresh()를 통한 컨테이너 초기화 도중에 실행할 작업을 추가
+			@Override
+			protected void onRefresh() throws BeansException {
+				super.onRefresh();
 
-		// 2. DispatcherServlet은 web환경에서 쓰이기에 GenericWebApplicationContext로 생성해줘야함
-		GenericWebApplicationContext applicationContext = new GenericWebApplicationContext();
+				TomcatServletWebServerFactory serverFactory = new TomcatServletWebServerFactory();
+				WebServer webServer = serverFactory.getWebServer(
+						servletContext -> {
+							servletContext.addServlet("dispatcherServlet",
+									new DispatcherServlet(this)
+							).addMapping("/*");
+						});
+				webServer.start();
+			}
+		};
 		applicationContext.registerBean(HelloController.class);
 		applicationContext.registerBean(SimpleHelloService.class);
 		applicationContext.refresh();
 
-		TomcatServletWebServerFactory serverFactory = new TomcatServletWebServerFactory();
-		WebServer webServer = serverFactory.getWebServer(
-				servletContext -> {
-					// 1. 기존에 구현으로 만든 서블릿을 DispatcherServlet으로 변경
-					servletContext.addServlet("dispatcherServlet",
-							new DispatcherServlet(applicationContext)
-					).addMapping("/*");
-        });
-		webServer.start();
-	}
 
-	// 응답 메서드
-	private static void helloSpringRes(HttpServletResponse resp, String ret) throws IOException {
-		resp.setContentType(MediaType.TEXT_PLAIN_VALUE);
-		resp.getWriter().println(ret);
 	}
 }
 
