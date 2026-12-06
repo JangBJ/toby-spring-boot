@@ -28,10 +28,10 @@ public class HellobootApplication {
 	}
 
 	public static void main(String[] args) {
-		run(HellobootApplication.class);
+		run(HellobootApplication.class, args);
 	}
 
-	private static void run(Class<?> applicationClass) {
+	private static void run(Class<?> applicationClass, String... args) {
 		AnnotationConfigWebApplicationContext applicationContext = new AnnotationConfigWebApplicationContext() {
 			@Override
 			protected void onRefresh() throws BeansException {
