@@ -1,6 +1,7 @@
 package helloboot;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -19,9 +20,10 @@ public class HelloApiTest {
                 .exchange()
                 .expectStatus()
                 .isOk()
+                .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN)
                 .expectBody(String.class)
                 .value(body -> assertThat(body).isEqualTo("Hello Spring"));
-
-
     }
+
+
 }
