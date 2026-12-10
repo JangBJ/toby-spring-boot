@@ -26,4 +26,16 @@ public class HelloApiTest {
     }
 
 
+    @Test
+    void failHelloApi(){
+        RestTestClient restClient = RestTestClient.bindToServer()
+                .baseUrl("http://localhost:8080")
+                .build();
+
+        restClient.get().uri("/hello?name=")
+                .exchange()
+                .expectStatus()
+                .is5xxServerError()
+                .expectBody(String.class);
+    }
 }
