@@ -4,7 +4,8 @@ import org.springframework.boot.context.annotation.ImportCandidates;
 import org.springframework.context.annotation.DeferredImportSelector;
 import org.springframework.core.type.AnnotationMetadata;
 
-import java.util.stream.StreamSupport;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MyAutoConfigImportSelector implements DeferredImportSelector {
 
@@ -16,10 +17,14 @@ public class MyAutoConfigImportSelector implements DeferredImportSelector {
 
     @Override
     public String[] selectImports(AnnotationMetadata importingClassMetadata) {
-        // 자동 구성 대상 Configuration 후보들을 읽어오는
-        ImportCandidates importCandidates = ImportCandidates.load(MyAutoConfiguration.class, classLoader);
 
-        return StreamSupport.stream(importCandidates.spliterator(), false)
-                .toArray(String[] :: new);
+        // 후보구 넣을 List -> 동적으로 할당하기 위해 배열보단 리스트 사용
+        List<String> autoConfigs = new ArrayList<>();
+
+        // 후보군 List에 넣기
+        ImportCandidates.load(MyAutoConfiguration.class, classLoader).forEach(autoConfigs::add);
+
+        // 배열로 내놓기
+        return autoConfigs.toArray(new String[0]);
     }
 }
