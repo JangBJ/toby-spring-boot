@@ -1,5 +1,6 @@
 package helloboot;
 
+import config.MySpringBootApplication;
 import org.springframework.boot.SpringApplication;
 
 @MySpringBootApplication
