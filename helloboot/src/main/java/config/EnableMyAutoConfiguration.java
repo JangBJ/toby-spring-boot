@@ -16,6 +16,6 @@ import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
-@Import({DispatcherServletConfig.class, TomcatWebServerConfig.class})
+@Import(MyAutoConfigImportSelector.class) // 주입받는 앞단의 클래스 하나 더 생성
 public @interface EnableMyAutoConfiguration {
 }
