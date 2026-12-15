@@ -15,6 +15,5 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 @Configuration
 @ComponentScan
-@Import({DispatcherServletConfig.class, TomcatWebServerConfig.class}) // 구성정보에 직접 추가하기 위한 에노테이션
 public @interface MySpringBootApplication {
 }
