@@ -10,15 +10,8 @@ import org.springframework.web.servlet.DispatcherServlet;
 public class Config {
 
     // Bean 등록
-    @Bean
-    public ServletWebServerFactory serverFactory(){
-        return new TomcatServletWebServerFactory();
-    }
+
 
     // Bean 등록
-    @Bean
-    public DispatcherServlet dispatcherServlet(){
-        return new DispatcherServlet();
-    }
 
 }
