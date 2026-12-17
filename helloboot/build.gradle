@@ -20,7 +20,15 @@ repositories {
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter'
-	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+	// jetty 컨테이너 사용을 위한 제거및 의존성 추가
+	implementation('org.springframework.boot:spring-boot-starter-webmvc')
+			/
+			{
+		exclude group: 'org.springframework.boot', module: 'spring-boot-starter-tomcat'
+	}
+/
+	implementation 'org.springframework.boot:spring-boot-starter-jetty'
 
 
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
