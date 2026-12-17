@@ -9,6 +9,6 @@ import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
-@Configuration
+@Configuration(proxyBeanMethods = false) // 빈으로 등록하더라도 프록시를 만들지않게하는 것
 public @interface MyAutoConfiguration {
 }
