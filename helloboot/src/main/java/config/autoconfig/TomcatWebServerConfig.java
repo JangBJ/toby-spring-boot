@@ -13,9 +13,12 @@ import org.springframework.core.env.Environment;
 @ConditionalMyOnClass("org.apache.catalina.startup.Tomcat")
 public class TomcatWebServerConfig {
 
-    @Value("${contextPath}")
+    @Value("${contextPath:}")
     private String contextPath;
 
+    // :를 쓴다음 오는건 디폴트값
+    @Value("${port:8080}")
+    int port;
 
     @Bean("tomcatWebServerFactory")
     @ConditionalOnMissingBean  // 클래스 레벨 통과 후 해당 메서드의 반환타입같은 빈이 사용자가 직접 등록한게 있지 체크후 없으면 해당 빈을 등록하도록
@@ -23,6 +26,7 @@ public class TomcatWebServerConfig {
 
         TomcatServletWebServerFactory factory = new TomcatServletWebServerFactory();
         factory.setContextPath(contextPath);
+        factory.setPort(port);
 
         return factory;
     }
