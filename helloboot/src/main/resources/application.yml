@@ -3,3 +3,5 @@ spring:
     name: helloboot
 
 contextPath: /app
+
+port: 9090

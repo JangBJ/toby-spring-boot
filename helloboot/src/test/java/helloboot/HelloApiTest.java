@@ -13,7 +13,7 @@ public class HelloApiTest {
         // localhost:8080/hello?name=Spring
         // 강의에선 TestRestTemplat을 사용하지만 Spring boot 4.2.0부터 폐기 예정임
         RestTestClient restClient = RestTestClient.bindToServer()
-                .baseUrl("http://localhost:8080")
+                .baseUrl("http://localhost:9090")
                 .build();
 
         restClient.get().uri("/app/hello?name={name}", "Spring")
