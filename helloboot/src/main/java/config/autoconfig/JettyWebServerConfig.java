@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Condition;
 import org.springframework.context.annotation.ConditionContext;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.core.type.AnnotatedTypeMetadata;
+import org.springframework.util.ClassUtils;
 
 @MyAutoConfiguration
 @Conditional({JettyWebServerConfig.JettyCondition.class}) // 해당 웹서블릿이 동작하는 조건을 이용
@@ -25,7 +26,8 @@ public class JettyWebServerConfig {
         // 조건 매치
         @Override
         public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {
-            return true;
+            return ClassUtils.isPresent("org.eclipse.jetty.server.Server",
+                    context.getClassLoader());
         }
     }
 }
