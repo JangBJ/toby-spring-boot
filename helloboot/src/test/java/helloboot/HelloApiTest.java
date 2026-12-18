@@ -16,13 +16,13 @@ public class HelloApiTest {
                 .baseUrl("http://localhost:8080")
                 .build();
 
-        restClient.get().uri("/hello?name={name}", "Spring")
+        restClient.get().uri("/app/hello?name={name}", "Spring")
                 .exchange()
                 .expectStatus()
                 .isOk()
                 .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN)
                 .expectBody(String.class)
-                .value(body -> assertThat(body).isEqualTo("Hello Spring"));
+                .value(body -> assertThat(body).isEqualTo("*Hello Spring*"));
     }
 
 
