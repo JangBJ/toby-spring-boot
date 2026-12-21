@@ -1,11 +1,13 @@
 package helloboot;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
 public class HelloApiTest {
 
     @Test
@@ -29,13 +31,13 @@ public class HelloApiTest {
     @Test
     void failHelloApi(){
         RestTestClient restClient = RestTestClient.bindToServer()
-                .baseUrl("http://localhost:8080")
+                .baseUrl("http://localhost:9090")
                 .build();
 
         restClient.get().uri("/hello?name=")
                 .exchange()
                 .expectStatus()
-                .is5xxServerError()
+                .is4xxClientError()
                 .expectBody(String.class);
     }
 }

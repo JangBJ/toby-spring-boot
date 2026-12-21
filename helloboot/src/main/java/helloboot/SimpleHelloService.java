@@ -7,11 +7,9 @@ import org.springframework.stereotype.Service;
 public class SimpleHelloService implements HelloService {
 
     private final HelloRepository helloRepository;
-    private final HelloService helloService;
 
-    public SimpleHelloService(HelloRepository helloRepository, @Qualifier("helloDecorator") HelloService helloService) {
+    public SimpleHelloService(HelloRepository helloRepository) {
         this.helloRepository = helloRepository;
-        this.helloService = helloService;
     }
 
     @Override
@@ -23,8 +21,6 @@ public class SimpleHelloService implements HelloService {
 
     @Override
     public int countOf(String name) {
-        return helloService.countOf(name);
+        return helloRepository.countOf(name);
     }
-
-
 }
